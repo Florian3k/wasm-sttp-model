@@ -7,6 +7,20 @@ val scala2_13 = "2.13.18"
 val scala2 = List(scala2_12, scala2_13)
 val scala3 = List("3.3.7")
 
+ThisBuild / version := "1.7.17-WASM-1"
+ThisBuild / isSnapshot := false
+ThisBuild / homepage := Some(url("https://github.com/Florian3k/wasm-sttp-model"))
+ThisBuild / scmInfo := Some(ScmInfo(
+  url("https://github.com/Florian3k/wasm-sttp-model"),
+  "scm:git:https://github.com/Florian3k/wasm-sttp-model.git"
+))
+ThisBuild / developers += Developer(
+  id = "Florian3k",
+  name = "Florian3k",
+  email = "mfornal@virtuslab.com",
+  url = url("https://github.com/Florian3k")
+)
+
 val scalaTestVersion = "3.2.19"
 
 excludeLintKeys in Global ++= Set(ideSkipProject)
@@ -15,7 +29,7 @@ def dependenciesFor(version: String)(deps: (Option[(Long, Long)] => ModuleID)*):
   deps.map(_.apply(CrossVersion.partialVersion(version)))
 
 val commonSettings = commonSmlBuildSettings ++ ossPublishSettings ++ Seq(
-  organization := "com.softwaremill.sttp.model",
+  organization := "io.github.florian3k.sttp.model",
   mimaPreviousArtifacts := Set.empty,
   versionScheme := Some("semver-spec")
 )
